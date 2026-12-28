@@ -24,7 +24,3 @@ Python 3.8 or newer, standard library only. Nothing to install.
 - Low stock means quantity <= reorder_level.
 - `role` is a stored data field, not a permission.
 - Port 8000 (change with `python app.py 8001`).
-
-## Limitations
-- Data is held in memory; changes are lost on restart. The CSV is never modified.
-- No authentication, pagination or DELETE. Local practice use only, not production.
