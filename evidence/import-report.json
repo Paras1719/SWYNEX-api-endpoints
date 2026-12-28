@@ -1,0 +1,117 @@
+{
+  "loaded": 8,
+  "rejected": [
+    {
+      "line": 10,
+      "sku": "SKU-001",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 11,
+      "sku": "SKU-002",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 12,
+      "sku": "SKU-003",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 13,
+      "sku": "SKU-004",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 14,
+      "sku": "SKU-005",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 15,
+      "sku": "SKU-006",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 16,
+      "sku": "SKU-007",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 17,
+      "sku": "SKU-008",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 18,
+      "sku": "SKU-001",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 19,
+      "sku": "SKU-002",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 20,
+      "sku": "SKU-003",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 21,
+      "sku": "SKU-004",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 22,
+      "sku": "SKU-005",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 23,
+      "sku": "SKU-006",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 24,
+      "sku": "SKU-007",
+      "errors": [
+        "sku: duplicate"
+      ]
+    },
+    {
+      "line": 25,
+      "sku": "SKU-008",
+      "errors": [
+        "sku: duplicate"
+      ]
+    }
+  ]
+}

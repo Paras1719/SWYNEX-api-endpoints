@@ -1,0 +1,53 @@
+CSV import: 8 loaded, 16 rejected (synthetic data)
+
+[T01] Normal input: PASS
+> POST /items {"sku": "SKU-009", "name": "Sample D", "quantity": 2, "reorder_level": 5, "role": "agent"}
+< 201 {"sku": "SKU-009", "name": "Sample D", "quantity": 2, "reorder_level": 5, "role": "agent", "low_stock": true}
+
+[T02] Missing or empty input: PASS
+> POST /items {}
+< 422 {"error": "validation failed", "details": ["sku: required", "name: required", "quantity: required", "reorder_level: required", "role: required"]}
+
+[T03] Constraint violation: PASS
+> PATCH /items/SKU-001 {"quantity": -1}
+< 422 {"error": "validation failed", "details": ["quantity: integer from 0 to 1000000000"]}
+
+[T04] List all items: PASS
+> GET /items null
+< 200 {"count": 9, "items": [{"sku": "SKU-001", "name": "Sample B", "quantity": 9, "reorder_level": 6, "role": "owner", "low_stock": false}, {"sku": "SKU-002", "name": "Sample B", "quantity": 4, "reorder_level": 10, "role": "owner", "low_stock": true}, {"sku": "SKU-003", "name": "Sample C", "quantity": 8, "reorder_level": 10, "role": "requester", "low_stock": true}, {"sku": "SKU-004", "name": "Sample C", "quantity": 9, "reorder_level": 6, "role": "requester", "low_stock": false}, {"sku": "SKU-005", "name": "Sample A", "quantity": 11, "reorder_level": 10, "role": "agent", "low_stock": false}, {"sku": "SKU-006", "name": "Sample C", "quantity": 8, "reorder_level": 9, "role": "agent", "low_stock": true}, {"sku": "SKU-007", "name": "Sample C", "quantity": 1, "reorder_level": 10, "role": "agent", "low_stock": true}, {"sku": "SKU-008", "name": "Sample B", "quantity": 8, "reorder_level": 9, "role": "owner", "low_stock": true}, {"sku": "SKU-009", "name": "Sample D", "quantity": 2, "reorder_level": 5, "role": "agent", "low_stock": true}]}
+
+[T05] Low stock filter: PASS
+> GET /items?low_stock=true null
+< 200 {"count": 6, "items": [{"sku": "SKU-002", "name": "Sample B", "quantity": 4, "reorder_level": 10, "role": "owner", "low_stock": true}, {"sku": "SKU-003", "name": "Sample C", "quantity": 8, "reorder_level": 10, "role": "requester", "low_stock": true}, {"sku": "SKU-006", "name": "Sample C", "quantity": 8, "reorder_level": 9, "role": "agent", "low_stock": true}, {"sku": "SKU-007", "name": "Sample C", "quantity": 1, "reorder_level": 10, "role": "agent", "low_stock": true}, {"sku": "SKU-008", "name": "Sample B", "quantity": 8, "reorder_level": 9, "role": "owner", "low_stock": true}, {"sku": "SKU-009", "name": "Sample D", "quantity": 2, "reorder_level": 5, "role": "agent", "low_stock": true}]}
+
+[T06] Get one item: PASS
+> GET /items/SKU-001 null
+< 200 {"sku": "SKU-001", "name": "Sample B", "quantity": 9, "reorder_level": 6, "role": "owner", "low_stock": false}
+
+[T07] Unknown SKU: PASS
+> GET /items/SKU-999 null
+< 404 {"error": "item not found", "details": []}
+
+[T08] Duplicate SKU: PASS
+> POST /items {"sku": "SKU-009", "name": "Sample D", "quantity": 2, "reorder_level": 5, "role": "agent"}
+< 409 {"error": "sku already exists", "details": []}
+
+[T09] Valid partial update: PASS
+> PATCH /items/SKU-001 {"quantity": 20}
+< 200 {"sku": "SKU-001", "name": "Sample B", "quantity": 20, "reorder_level": 6, "role": "owner", "low_stock": false}
+
+[T10] Malformed JSON: PASS
+> POST /items b'{bad'
+< 400 {"error": "malformed or empty JSON", "details": []}
+
+[T11] Wrong content type: PASS
+> POST /items b'x'
+< 415 {"error": "Content-Type must be application/json", "details": []}
+
+[T12] Method not allowed: PASS
+> DELETE /items/SKU-001 null
+< 405 {"error": "method not allowed", "details": []}
+
+[T13] Oversized body: PASS
+> POST /items b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+< 413 {"error": "body too large", "details": []}
